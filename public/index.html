@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>우리동네 공공시설물 안전정보</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">공공시설물 안전관리정보</p>
+        <h1>우리동네 공공시설물 안전정보</h1>
+        <p>동네 또는 시설물 이름으로 안전정보를 찾아보세요.</p>
+      </header>
+
+      <section class="search-panel" aria-label="시설물 검색">
+        <form id="search-form">
+          <label for="search-type">검색 방법</label>
+          <select id="search-type" name="type">
+            <option value="address">동네/주소</option>
+            <option value="name">시설물 이름</option>
+            <option value="number">시설물 번호</option>
+          </select>
+          <label class="sr-only" for="search-query">검색어</label>
+          <input id="search-query" name="query" type="search" placeholder="예: 화성시 또는 시설물 이름" maxlength="100" />
+          <button type="submit">검색</button>
+        </form>
+        <p id="status" class="status" role="status">검색어를 입력해 주세요.</p>
+      </section>
+
+      <section class="content-grid" aria-label="검색 결과">
+        <div class="map-panel">
+          <div id="map" aria-label="시설물 위치 지도"></div>
+          <p class="map-note">안전등급: <span class="grade-dot grade-a"></span>A <span class="grade-dot grade-b"></span>B <span class="grade-dot grade-c"></span>C <span class="grade-dot grade-danger"></span>D·E <span class="grade-dot grade-unknown"></span>정보 없음</p>
+        </div>
+        <section class="list-panel" aria-live="polite">
+          <div class="list-heading"><h2>검색 결과</h2><span id="result-count">0건</span></div>
+          <div id="result-list" class="result-list"><p class="empty-message">검색하면 시설물 목록이 여기에 나타납니다.</p></div>
+        </section>
+      </section>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

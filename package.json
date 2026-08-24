@@ -1,0 +1,14 @@
+{
+  "name": "public-facility-safety-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "우리동네 공공시설물 안전정보 실시간 조회서비스",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,172 @@
+[개발계정]국토안전관리원_공공시설물 안전관리 정보조회 서비스
+기본 정보
+데이터명
+국토안전관리원_공공시설물 안전관리 정보조회 서비스
+서비스 유형
+REST
+심의여부
+자동승인
+신청유형
+개발계정 | 활용신청
+처리상태
+승인
+활용기간
+2026-08-09 ~ 2028-08-09
+서비스 정보
+데이터포맷
+JSON+XML
+End Point
+https://apis.data.go.kr/B552016/PublicFacilSafetyMngService
+
+참고 1
+
+API 환경 또는 API 호출 조건에 따라 인증키가 적용되는 방식이 다를 수 있습니다.
+포털에서 제공되는 Encoding/Decoding 된 인증키를 적용하면서 구동되는 키를 사용하시기 바랍니다.
+* 향후 포털에서 더 명확한 정보를 제공하기 위해 노력하겠습니다.
+활용신청 상세기능정보
+활용신청한 상세기능 정보를 작성하는 표입니다. 순번, 상세기능, 설명, 일일 트래픽, 미리보기 순으로 나열됩니다.
+No.	상세기능	설명	일일 트래픽	미리보기
+1	공공시설물 안전관리 정보
+/getPublicFacilSafetyMngList	시설물의안전관리에관한특별법에 의거하여 국토안전관리원에서 운영중인 시설물통합정보관리시스템 내 등록된 공공시설물에 한하여 안전관리 현황 제공	10000	열기
+
+공공데이터 개방•공유•활용 체계 개발
+Open API 활용가이드
+
+1. API 서비스 명세	3
+1.1 공공시설물 안전관리 정보조회 서비스	3
+가. API 서비스 개요	3
+나. 상세기능 목록	4
+다. Open API 에러 코드 정리	8
+
+
+1. API서비스 명세
+1.1 공공시설물 안전관리 정보조회 서비스 
+가. API 서비스 개요
+API 서비스 정보	API명(국문)	공공시설물 안전관리 정보조회 서비스
+	API 설명	시설물번호, 시설물명, 시설물주소 기준으로 시설물의 안전관리에 관한 특별법에 의거하여 국토안전관리원에서 운영 중인 시설물통합정보관리시스템 내 등록된 공공시설물에 한하여 안전관리 정보를 제공하는 조회 서비스
+API 서비스 보안
+적용 기술 수준
+	서비스 인증/권한	[O] 서비스 Key [ ] 인증서 (GPKI)
+[] Basic (ID/PW) [ ] 없음
+	메시지 레벨 
+암호화	[  ] 전자서명	[ ] 암호화	[O] 없음
+	전송 레벨 암호화	[  ] SSL			[ O] 없음
+	인터페이스 표준	[  ] SOAP 1.2
+(RPC-Encoded, Document Literal, Document Literal Wrapped)
+[ O ] REST (GET)
+[ ] RSS 1.0 [ ] RSS 2.0 [ ] Atom 1.0 [ ] 기타
+	교환 데이터 표준	[ O ] XML	[ O ] JSON   [ ] MIME	[ ] MTOM
+API 서비스 
+배포정보
+	서비스 URL	http://apis.data.go.kr/B552016/PublicFacilSafetyMngService
+	서비스 WADL	http://apis.data.go.kr/B552016/PublicFacilSafetyMngService?_wadl&type=xml
+	서비스 버전	1.0
+	서비스 시작일	2017-12-11	서비스 배포일	2017-12-11
+	서비스 이력	2017-12-11 :서비스 시작
+	메시지교환유형	[O] Request-Response	[ ] Publish-Subscribe
+[ ] Fire-and-Forgot	[ ] Notification
+	서비스 제공자	황윤호 / 국토안전관리원 디지털혁신추진단 / 055-771-4941 / unohwang@kalis.or.kr
+	데이터 갱신주기	일 1회
+나. 상세기능 목록
+일련번호	API명(국문)	상세기능명(영문)	상세기능명(국문)
+1	공공시설물 안전관리 정보조회 서비스	getPublicFacilSafetyMngList	공공시설물 안전관리 정보
+(1) [공공시설물 안전관리 정보] 상세기능 명세
+상세기능 정보	상세기능 번호	1	상세기능 유형	조회(목록)
+	상세기능명(국문)	공공시설물 안전관리 정보
+	상세기능 설명	시설물번호, 시설물명, 시설물주소 기준으로 시설물의 안전관리에 관한 특별법에 의거하여 국토안전관리원에서 운영 중인 시설물정보관리종합시스템 내 등록된 공공시설물에 한하여 안전관리 정보 목록 조회 기능
+	Call Back URL	http://apis.data.go.kr/B552016/PublicFacilSafetyMngService/getPublicFacilSafetyMngList
+	최대 메시지 사이즈	[ 300bytes]
+	평균 응답 시간	[ 500 ms]	초당 최대 트랜잭션	[ 30tps]
+① 요청 메시지 명세
+항목명(영문)	항목명(국문)	항목크기	항목구분	샘플데이터	항목설명
+serviceKey	인증키	400	1	인증키(URL- Encode)	공공데이터포털에서발급받은 인증키
+numOfRows	한 페이지 결과 수	4	1	1	한 페이지 결과 수
+pageNo	페이지 번호	4	1	1	페이지 번호
+type	응답결과 데이터 타입	4	0	json	json(json응답 기본값), xml(xml응답)
+facilNo	시설물번호	20	0	AR1974-0000015	시설물번호
+facilNm	시설물명	100	0	1-002 서울역	시설물명
+facilAddr	시설물주소	200	0	서울특별시	시설물주소
+※ 항목구분 : 필수(1), 옵션(0), 1건 이상 복수건(1..n), 0건 또는 복수건(0..n)
+② 응답 메시지 명세
+항목명(영문)	항목명(국문)	항목크기	항목구분	샘플데이터	항목설명
+resultCode	결과코드	2	1	0	0:성공
+resultMsg	결과메시지	20	1	NORMAL_CODE	결과메시지
+numOfRows	목록 건수	4	1	1	한 페이지 결과 수
+pageNo	페이지 번호	4	1	1	페이지 번호
+totalCount	총 개수	10	1	82	총 개수
+Items			0..n		
+	facilNo	시설물번호	20	1	AR1974-0000015	시설물번호
+	facilNm	시설물명	100	1	1-002 서울역	시설물명
+	facilGbn	시설물구분	20	1	건축물	시설물구분
+	facilKind	시설물종류	50		철도역시설	시설물종류
+	cplYmd	준공일자	10	1	19740228	준공일자
+	sfGrade	안전등급	50	1	B등급	안전등급
+	facilClass	시설물종별	10	1	2종	종별
+	facilAddr	시설물주소	200	1	서울특별시중구 청파로 426 (봉래동2가)	시설물주소
+	nextPcchkArrvlYmd	차기정밀점검도래일자	10	1	20221226	차기정밀점검도래일자
+	lastChckDignYmd	최종점검진단일자	10	1	20211022	최종점검진단일자
+	gisX	GISX좌표	20	1	126.969562902303	GISX좌표
+	gisY	GISY좌표	20	1	37.55700833337729	GISY좌표
+	arNo	건축물번호	20	1	11140-3706	건축물번호
+	no	번호	10	1	1	번호
+※ 항목구분 : 필수(1), 옵션(0), 1건 이상 복수건(1..n), 0건 또는 복수건(0..n)
+③ 요청 / 응답 메시지 예제
+REST(URI)
+https://apis.data.go.kr/B552016/PublicFacilSafetyMngService/getPublicFacilSafetyMngList?serviceKey=인증키&numOfRows=1&pageNo=1&type=json&facilNo=AR1974-0000015&facilNm=1-002%20서울역&facilAddr=서울특별시
+응답 메시지
+{
+  "response": {
+    "header": {
+      "resultCode": "0",
+      "resultMsg": "NORMAL_CODE"
+    },
+    "body": {
+      "numOfRows": "1",
+      "pageNo": "1",
+      "totalCount": "82",
+      "items": {
+        "item": [
+          {
+            "facilNo": "AR1974-0000015",
+            "facilNm": "1-002 서울역",
+            "facilGbn": "건축물",
+            "facilKind": "철도역시설",
+            "cplYmd": "19740228",
+            "sfGrade": "B등급",
+            "facilClass": "2종",
+            "facilAddr": "서울특별시 중구 청파로 426 (봉래동2가)",
+            "nextPcchkArrvlYmd": "20221226",
+            "lastChckDignYmd": "20211022",
+            "gisX": "126.969562902303",
+            "gisY": "37.5570083337729",
+            "mgmBldrgstPk": "11140-3706",
+            "no": "1"
+          }
+        ]
+      }
+    }
+  }
+}
+
+
+다. Open API에러 코드 정리
+에러코드	에러메세지	설명
+0	NORMAL_CODE	정상
+1	APPLICATION_ERROR	어플리케이션 에러
+2	DB_ERROR	데이터베이스 에러
+3	NODATA_ERROR	데이터없음 에러
+4	HTTP_ERROR	HTTP 에러
+5	SERVICETIMEOUT_ERROR	서비스 연결실패 에러
+10	INVALID_REQUEST_PARAMETER_ERROR	잘못된 요청 파라메터 에러
+11	NO_MANDATORY_REQUEST_PARAMETERS_ERROR	필수요청 파라메터가 없음
+12	NO_OPENAPI_SERVICE_ERROR	해당 오픈API서비스가 없거나 폐기됨
+20	SERVICE_ACCESS_DENIED_ERROR	서비스 접근거부
+21	TEMPORARILY_DISABLE_THE_SERVICEKEY_ERROR	일시적으로 사용할 수 없는 서비스 키
+22	LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR	서비스 요청제한횟수 초과에러
+30	SERVICE_KEY_IS_NOT_REGISTERED_ERROR	등록되지 않은 서비스키
+31	DEADLINE_HAS_EXPIRED_ERROR	기한만료된 서비스키
+32	UNREGISTERED_IP_ERROR	등록되지 않은 IP
+33	UNSIGNED_CALL_ERROR	서명되지 않은 호출
+99	UNKNOWN_ERROR	기타에러
+
+
